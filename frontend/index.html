@@ -33,13 +33,13 @@
     --warn-bg: #FEF6EA;
     --warn-border: #F2D2A2;
 
-    --r-xl: 10px;
-    --r-lg: 8px;
-    --r-md: 6px;
-    --r-sm: 4px;
-    --shadow-sm: 0 1px 2px rgba(15, 31, 56, 0.04);
-    --shadow-md: 0 4px 12px rgba(15, 31, 56, 0.06);
-    --shadow-lg: 0 10px 26px rgba(15, 31, 56, 0.10);
+    --r-xl: 16px;
+    --r-lg: 14px;
+    --r-md: 10px;
+    --r-sm: 6px;
+    --shadow-sm: 0 1px 4px rgba(15, 31, 56, 0.04);
+    --shadow-md: 0 6px 24px rgba(15, 31, 56, 0.06);
+    --shadow-lg: 0 14px 36px rgba(15, 31, 56, 0.10);
 
     --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -87,9 +87,9 @@
   }
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-pill { border-radius: var(--r-md); }
-  .btn-lg { font-size: 14.5px; padding: 12px 22px; }
-  .btn-sm { font-size: 12.5px; padding: 7px 13px; border-radius: var(--r-md); }
+  .btn-pill { border-radius: 999px; }
+  .btn-lg { font-size: 15px; padding: 13px 26px; }
+  .btn-sm { font-size: 13px; padding: 8px 15px; border-radius: var(--r-md); }
   .btn-block { width: 100%; }
 
   .btn-orange {
@@ -146,19 +146,19 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
-    padding: 3px 8px;
-    border-radius: var(--r-sm);
-    border: 1px solid transparent;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 0;
     white-space: nowrap;
   }
-  .pill-ice   { background: var(--ice); color: var(--navy); border-color: var(--border); }
-  .pill-sky   { background: #EBF2FC; color: var(--sky-hover); border-color: #C8DCF7; }
-  .pill-ok    { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
-  .pill-deny  { background: var(--deny-bg); color: var(--deny); border-color: var(--deny-border); }
-  .pill-warn  { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-  .pill-muted { background: #EEF1F5; color: var(--muted); border-color: var(--border); }
+  .pill-ice   { background: var(--ice); color: var(--navy); }
+  .pill-sky   { background: #EBF2FC; color: var(--sky-hover); }
+  .pill-ok    { background: var(--ok-bg); color: var(--ok); }
+  .pill-deny  { background: var(--deny-bg); color: var(--deny); }
+  .pill-warn  { background: var(--warn-bg); color: var(--warn); }
+  .pill-muted { background: #EEF1F5; color: var(--muted); }
 
   /* =========================================================
      BRAND MARK
@@ -179,11 +179,11 @@
   .brand.on-dark { color: #FFFFFF; }
 
   /* =========================================================
-     1. LANDING PAGE
+     1. LANDING PAGE — editorial, full-bleed, spacious, zero clutter
      ========================================================= */
   .landing {
     min-height: 100vh;
-    background: var(--bg);
+    background: var(--white);
     display: flex;
     flex-direction: column;
   }
@@ -192,14 +192,14 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(15, 31, 56, 0.06);
   }
 
   .landing-nav-inner {
     max-width: 1160px;
     margin: 0 auto;
-    padding: 13px 24px;
+    padding: 15px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -209,11 +209,11 @@
   .landing-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 28px;
   }
 
   .landing-links a {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--muted);
     transition: color 0.14s;
@@ -226,107 +226,182 @@
   .landing-nav-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
 
-  /* Hero section — crisp aviation banner without glassmorphism */
-  .hero-outer {
-    max-width: 1160px;
-    width: 100%;
-    margin: 24px auto 0;
-    padding: 0 24px;
-  }
-
-  .hero-stage {
+  /* Full-bleed atmospheric airport hero */
+  .hero-full {
     position: relative;
-    border-radius: var(--r-xl);
-    border: 1px solid #1E3250;
-    overflow: hidden;
-    min-height: 410px;
+    width: 100%;
+    min-height: 540px;
     display: flex;
     align-items: center;
     background-color: var(--navy);
     background-image:
-      linear-gradient(92deg, rgba(15, 31, 56, 0.94) 0%, rgba(15, 31, 56, 0.84) 56%, rgba(15, 31, 56, 0.42) 100%),
+      linear-gradient(96deg, rgba(12, 25, 46, 0.88) 0%, rgba(12, 25, 46, 0.68) 46%, rgba(12, 25, 46, 0.18) 100%),
       var(--hero-photo, none);
     background-size: cover;
     background-position: right center;
-    padding: 44px 44px;
+  }
+
+  .hero-full-inner {
+    max-width: 1160px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 72px 28px;
   }
 
   .hero-copy {
-    position: relative;
-    z-index: 2;
-    max-width: 650px;
-    width: 100%;
+    max-width: 560px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 20px;
   }
 
   .hero-h1 {
     margin: 0;
-    font-size: clamp(28px, 3.6vw, 40px);
-    line-height: 1.15;
-    letter-spacing: -0.6px;
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.9px;
     color: #FFFFFF;
   }
   .hero-h1 strong { display: block; font-weight: 700; }
-  .hero-h1 span { display: block; font-weight: 400; margin-top: 4px; font-size: clamp(19px, 2.3vw, 25px); color: #CBD6E6; }
+  .hero-h1 span { display: block; font-weight: 400; margin-top: 6px; font-size: clamp(22px, 2.7vw, 31px); color: #DCE6F4; }
 
   .hero-sub {
     margin: 0;
-    font-size: 14.5px;
-    color: #C2CEE0;
-    max-width: 540px;
-    line-height: 1.55;
+    font-size: 16px;
+    color: rgba(235, 242, 252, 0.86);
+    max-width: 470px;
+    line-height: 1.6;
   }
 
-  /* Direct quick-check booking form on hero */
-  .hero-quick-card {
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Open, borderless editorial service showcase */
+  .landing-band {
+    max-width: 1160px;
     width: 100%;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: 18px 20px;
-    margin-top: 6px;
-    box-shadow: var(--shadow-md);
+    margin: 0 auto;
+    padding: 72px 28px;
+  }
+
+  .landing-band-head {
+    max-width: 540px;
+    margin-bottom: 44px;
+  }
+  .landing-band-head h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--navy);
+  }
+  .landing-band-head p {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .benefits-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px;
+  }
+
+  .benefit-col {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
   }
-  .hero-quick-title {
+  .benefit-time {
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
+    color: var(--orange);
+    letter-spacing: 0.02em;
+  }
+  .benefit-col h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
     color: var(--navy);
+  }
+  .benefit-col p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Calm visual bottom strip */
+  .landing-cta-band {
+    background: var(--bg);
+    border-top: 1px solid rgba(15, 31, 56, 0.06);
+  }
+  .landing-cta-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 52px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 24px;
+    flex-wrap: wrap;
   }
-  .hero-quick-row {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) auto;
-    align-items: end;
-    gap: 10px;
+  .landing-cta-inner h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
   }
-  .hero-quick-field {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-  }
-  .hero-quick-field label {
-    font-size: 12px;
-    font-weight: 600;
+  .landing-cta-inner p {
+    margin: 6px 0 0;
+    font-size: 14.5px;
     color: var(--muted);
   }
-  .hero-quick-row .input {
+
+  /* Passenger entry centered focus layout */
+  .passenger-entry-wrap {
+    max-width: 460px;
     width: 100%;
-    min-width: 0;
-    font-size: 13.5px;
+    margin: 36px auto 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
   }
+  .passenger-entry-card {
+    background: var(--white);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .passenger-entry-card h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+  }
+  .passenger-fap-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
   .input-upper {
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -334,10 +409,6 @@
   .input-upper::placeholder {
     text-transform: none;
     letter-spacing: normal;
-  }
-  .field-hint {
-    font-size: 12px;
-    color: var(--muted);
   }
   .copy-inline {
     display: inline-flex;
@@ -349,294 +420,57 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 9px;
-    border-radius: var(--r-sm);
-    border: 1px solid var(--border-strong);
-    background: var(--white);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--ice-soft);
     color: var(--navy);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background 0.14s ease, border-color 0.14s ease;
     white-space: nowrap;
   }
   .btn-copy-chip:hover {
-    background: var(--ice-soft);
-    border-color: var(--navy);
-    color: var(--navy);
+    background: var(--ice);
+    border-color: var(--border-strong);
   }
   .btn-copy-chip:active { transform: translateY(1px); }
-  .hero-quick-hint {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* Clean hairline-divided 3-column portal strip (no floating overlap) */
-  .hero-cards {
-    max-width: 1160px;
-    width: 100%;
-    margin: 18px auto 0;
-    padding: 0 24px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  .hero-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-right-width: 0;
-    padding: 20px 22px;
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    color: var(--navy);
-    transition: background 0.14s ease;
-  }
-  .hero-card:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); }
-  .hero-card:last-child { border-right-width: 1px; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
-  .hero-card:hover {
-    background: var(--ice-soft);
-  }
-  .hero-card-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--sky);
-  }
-
-  /* Compact FAP-82 summary strip */
-  .fap-strip-section {
-    max-width: 1160px;
-    width: 100%;
-    margin: 28px auto 0;
-    padding: 0 24px;
-  }
-  .fap-strip {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: 22px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .fap-strip-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-  }
-  .fap-strip-head h2 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-  }
-  .fap-strip-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .fap-tile {
-    background: var(--ice-soft);
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    padding: 15px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .fap-tile-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    color: var(--muted);
-  }
-  .fap-tile strong { font-size: 14.5px; font-weight: 600; color: var(--navy); }
-  .fap-tile p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
-
-  /* Passenger guide card */
-  .guide-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .guide-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    padding: 12px 14px;
-  }
-  .guide-item strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--navy); }
-  .guide-item p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-
-  .fap-mini-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .fap-mini-box {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .fap-mini-box strong { font-size: 13px; font-weight: 600; color: var(--navy); }
-  .fap-mini-box span { font-size: 12px; color: var(--muted); }
 
   /* 404 Page */
   .not-found-wrap {
-    max-width: 520px;
-    margin: 56px auto;
+    max-width: 500px;
+    margin: 72px auto;
     padding: 0 20px;
   }
   .not-found-card {
     background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: 36px 28px;
+    border-radius: var(--r-xl);
+    padding: 40px 32px;
     text-align: center;
+    box-shadow: var(--shadow-md);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
   .not-found-code {
     font-family: var(--font-mono);
-    font-size: 38px;
-    font-weight: 600;
+    font-size: 40px;
+    font-weight: 700;
     line-height: 1;
     color: var(--navy);
-    background: var(--ice-soft);
-    border: 1px solid var(--border);
-    padding: 10px 20px;
-    border-radius: var(--r-md);
   }
-
-  .hero-card-ico {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--r-md);
-    background: var(--ice-soft);
-    border: 1px solid var(--border);
-    color: var(--navy);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
-
-  .hero-card h3 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--navy);
-  }
-  .hero-card p {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.45;
-  }
-
-  /* Minimal "Как это работает" & FAQ */
-  .how-section {
-    max-width: 1160px;
-    width: 100%;
-    margin: 32px auto 0;
-    padding: 0 24px;
-  }
-
-  .section-title {
-    margin: 0 0 14px;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-  }
-
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .step-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .step-num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  .step-card h3 { margin: 0; font-size: 15px; font-weight: 600; }
-  .step-card p { margin: 0; font-size: 13px; color: var(--muted); }
-
-  /* Clean hairline FAQ accordion */
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    overflow: hidden;
-  }
-  .faq-item {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 15px 20px;
-  }
-  .faq-item:last-child { border-bottom: 0; }
-  .faq-item summary {
-    font-size: 14.5px;
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .faq-item summary::after {
-    content: "+";
-    font-size: 18px;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .faq-item[open] summary::after { content: "−"; }
-  .faq-item p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 
   .landing-footer {
-    margin-top: 48px;
-    border-top: 1px solid var(--border);
+    margin-top: auto;
+    border-top: 1px solid rgba(15, 31, 56, 0.07);
     background: var(--white);
   }
   .landing-footer-inner {
     max-width: 1160px;
     margin: 0 auto;
-    padding: 18px 24px;
+    padding: 20px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -906,15 +740,16 @@
 
   .card {
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 0;
     border-radius: var(--r-lg);
-    padding: 20px 22px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
   }
 
-  .card.soft { background: var(--ice-soft); }
+  .card.soft { background: var(--ice-soft); box-shadow: none; }
 
   .card-head {
     display: flex;
@@ -926,7 +761,7 @@
 
   .card-title {
     margin: 0;
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -936,28 +771,28 @@
   /* KPI cards */
   .kpi-card {
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 0;
     border-radius: var(--r-lg);
-    padding: 16px 18px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 14px;
   }
 
   .kpi-ico {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: var(--r-md);
     background: var(--ice-soft);
-    border: 1px solid var(--border);
     color: var(--navy);
     display: flex;
     align-items: center;
     justify-content: center;
     flex: none;
   }
-  .kpi-ico.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
-  .kpi-ico.orange { background: var(--warn-bg); border-color: var(--warn-border); color: var(--orange); }
+  .kpi-ico.ok { background: var(--ok-bg); color: var(--ok); }
+  .kpi-ico.orange { background: var(--warn-bg); color: var(--orange); }
 
   .kpi-val { font-size: 24px; font-weight: 700; line-height: 1.1; }
   .kpi-lbl { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
@@ -1241,18 +1076,15 @@
 
   @media (max-width: 1020px) {
     .staff-auth, .grid-2, .grid-2-eq, .bp-body { grid-template-columns: 1fr; }
-    .hero-cards, .grid-3, .steps-grid, .guide-strip, .fap-strip-grid { grid-template-columns: 1fr; }
-    .hero-card { border-right-width: 1px; border-bottom-width: 0; border-radius: 0 !important; }
-    .hero-card:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0 !important; }
-    .hero-card:last-child { border-bottom-width: 1px; border-radius: 0 0 var(--r-lg) var(--r-lg) !important; }
+    .benefits-row, .grid-3 { grid-template-columns: 1fr; gap: 28px; }
     .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .landing-links { display: none; }
   }
   @media (max-width: 680px) {
-    .hero-stage { padding: 28px 20px; min-height: 340px; }
-    .hero-quick-row { grid-template-columns: 1fr; }
-    .hero-outer, .hero-cards, .fap-strip-section, .how-section, .ws-page { padding-left: 16px; padding-right: 16px; }
-    .fap-mini-grid, .impact-grid { grid-template-columns: 1fr; }
+    .hero-full { min-height: 440px; }
+    .hero-full-inner { padding: 48px 18px; }
+    .landing-band, .landing-cta-inner, .ws-page { padding-left: 16px; padding-right: 16px; }
+    .impact-grid { grid-template-columns: 1fr; }
     .staff-badge span { display: none; }
   }
 </style>
@@ -2264,7 +2096,7 @@
   }
 
   /* =========================================================
-     VIEW 1: REFRESHED LANDING PAGE (/)
+     VIEW 1: LANDING PAGE (/) — visual showcase only, no inline check or staff cards
      ========================================================= */
   function renderLanding() {
     const staffLink = staffNavLink();
@@ -2273,163 +2105,67 @@
         <header class="landing-nav">
           <div class="landing-nav-inner">
             <a href="${routeHref('/')}" data-route="/" class="brand">${LOGO_SVG}<span>SkyCare</span></a>
-            <nav class="landing-links" aria-label="Навигация">
-              <a href="${routeHref('/passenger')}" data-route="/passenger">Проверить бронирование</a>
-              <a href="#fap-rules">Правила ФАП-82</a>
-              <a href="#how">Как это работает</a>
-              <a href="#faq">Частые вопросы</a>
-            </nav>
             <div class="landing-nav-actions">
               <a href="${routeHref(staffLink.href)}" data-route="${staffLink.href}" class="btn ${staffLink.cls} btn-sm">${esc(staffLink.label)}</a>
             </div>
           </div>
         </header>
 
-        <section class="hero-outer">
-          <div class="hero-stage">
+        <section class="hero-full">
+          <div class="hero-full-inner">
             <div class="hero-copy">
               <h1 class="hero-h1">
                 <strong>Рейс задержан?</strong>
-                <span>Оформим отель, трансфер и багаж онлайн</span>
+                <span>Позаботимся о вас в аэропорту</span>
               </h1>
               <p class="hero-sub">
-                Мгновенная проверка прав по ФАП-82 п. 99 по коду брони (PNR) и фамилии пассажира — без регистрации, очередей и бумажных ваучеров.
+                Гостиница, трансфер и хранение багажа по правилам ФАП-82 — оформите онлайн без очередей и бумажных ваучеров.
               </p>
-
-              <form id="hero-quick-form" class="hero-quick-card" novalidate>
-                <div class="hero-quick-title">
-                  <span>Проверка прав по бронированию</span>
-                </div>
-                <div class="hero-quick-row">
-                  <div class="hero-quick-field">
-                    <label for="hero-pnr-input">Код брони (PNR)</label>
-                    <input id="hero-pnr-input" type="text" class="input mono input-upper" value="${esc(state.heroPnrInput)}" placeholder="C5LC6S" autocomplete="off" spellcheck="false" maxlength="10">
-                  </div>
-                  <div class="hero-quick-field">
-                    <label for="hero-lastname-input">Фамилия</label>
-                    <input id="hero-lastname-input" type="text" class="input input-upper" value="${esc(state.heroLastNameInput)}" placeholder="Латиницей, как в билете" autocomplete="family-name" spellcheck="false">
-                  </div>
-                  <button type="submit" class="btn btn-orange">Проверить права</button>
-                </div>
-                <div class="hero-quick-hint">Укажите 6-значный код брони и фамилию латиницей из билета или посадочного талона</div>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        <!-- Quick-access navigation cards for repeat use -->
-        <section class="hero-cards" aria-label="Разделы SkyCare">
-          <a href="${routeHref('/passenger')}" data-route="/passenger" class="hero-card hero-nav-card">
-            <div class="hero-card-ico">${ICO.ticket}</div>
-            <div>
-              <h3>Личный кабинет пассажира</h3>
-              <p>Проверка прав по коду брони (PNR) и фамилии и оформление положенных услуг</p>
-              <span class="hero-card-link">Проверить права →</span>
-            </div>
-          </a>
-          <a href="${routeHref('/airline')}" data-route="/airline" class="hero-card hero-nav-card">
-            <div class="hero-card-ico">${ICO.plane}</div>
-            <div>
-              <h3>Кабинет авиакомпании</h3>
-              <p>12-часовое табло вылетов, ввод задержек и автоматический пересчёт прав пассажиров</p>
-              <span class="hero-card-link">Открыть кабинет →</span>
-            </div>
-          </a>
-          <a href="${routeHref('/admin')}" data-route="/admin" class="hero-card hero-nav-card">
-            <div class="hero-card-ico">${ICO.shield}</div>
-            <div>
-              <h3>Центр управления</h3>
-              <p>Операционная сводка по рейсам, загрузка отелей, трансферов и журнал операций</p>
-              <span class="hero-card-link">Перейти к сводке →</span>
-            </div>
-          </a>
-        </section>
-
-        <!-- Compact visual FAP-82 p. 99 summary strip -->
-        <section class="fap-strip-section" id="fap-rules" aria-label="Пороги ФАП-82 п. 99">
-          <div class="fap-strip">
-            <div class="fap-strip-head">
-              <div>
-                <h2>Права пассажира по ФАП-82 п. 99</h2>
-                <div class="muted" style="font-size:13.5px">Права рассчитываются автоматически от планового и фактического времени вылета</div>
-              </div>
-              <a href="${routeHref('/passenger')}" data-route="/passenger" class="btn btn-soft btn-sm">Проверить свой рейс →</a>
-            </div>
-            <div class="fap-strip-grid">
-              <div class="fap-tile">
-                <div class="fap-tile-top">
-                  <span class="pill pill-sky mono">≥ 2 ч</span>
-                  ${ICO.bag}
-                </div>
-                <strong>Хранение багажа</strong>
-                <p>Бесплатная ячейка в камере хранения терминала — действует круглосуточно при задержке от 2 часов.</p>
-              </div>
-              <div class="fap-tile">
-                <div class="fap-tile-top">
-                  <span class="pill pill-ice mono">≥ 6 ч · ночь</span>
-                  ${ICO.bed}
-                </div>
-                <strong>Гостиница и трансфер ночью</strong>
-                <p>При плановом вылете с 22:00 до 06:00: бесплатный номер в партнёрском отеле и шаттл туда и обратно.</p>
-              </div>
-              <div class="fap-tile">
-                <div class="fap-tile-top">
-                  <span class="pill pill-warn mono">≥ 8 ч · день</span>
-                  ${ICO.car}
-                </div>
-                <strong>Гостиница и трансфер днём</strong>
-                <p>При плановом вылете с 06:00 до 22:00: размещение в гостинице и трансфер от терминала до отеля.</p>
+              <div class="hero-actions">
+                <a href="${routeHref('/passenger')}" data-route="/passenger" class="btn btn-orange btn-pill btn-lg">Проверить рейс</a>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="how-section" id="how">
-          <h2 class="section-title">Как это работает</h2>
-          <div class="steps-grid">
-            <div class="step-card">
-              <span class="step-num">01</span>
-              <h3>Введите код брони и фамилию</h3>
-              <p>Регистрация и пароль не нужны — укажите 6-значный код брони (PNR) и фамилию латиницей, как в билете или посадочном талоне.</p>
+        <section class="landing-band" aria-label="Услуги при задержке рейса">
+          <div class="landing-band-head">
+            <h2>Поддержка по правилам ФАП-82</h2>
+            <p>Права рассчитываются автоматически от планового и фактического времени вылета вашего рейса.</p>
+          </div>
+          <div class="benefits-row">
+            <div class="benefit-col">
+              <span class="benefit-time">От 2 часов</span>
+              <h3>Хранение багажа</h3>
+              <p>Бесплатная ячейка в камере хранения терминала — днём и ночью, без доплат.</p>
             </div>
-            <div class="step-card">
-              <span class="step-num">02</span>
-              <h3>Получите расчёт по ФАП-82</h3>
-              <p>Сервис автоматически сверит фактическое время вылета и покажет положенные отель, трансфер и хранение багажа.</p>
+            <div class="benefit-col">
+              <span class="benefit-time">От 6 часов ночью</span>
+              <h3>Гостиница и трансфер</h3>
+              <p>При вылете с 22:00 до 06:00 — номер в партнёрском отеле и шаттл от терминала.</p>
             </div>
-            <div class="step-card">
-              <span class="step-num">03</span>
-              <h3>Воспользуйтесь услугами</h3>
-              <p>Оформите услуги в один клик и предъявите ваш посадочный талон на стойке отеля, водителю шаттла или в камере хранения.</p>
+            <div class="benefit-col">
+              <span class="benefit-time">От 8 часов днём</span>
+              <h3>Размещение днём</h3>
+              <p>При длительной дневной задержке — бесплатное размещение в отеле и трансфер обратно к вылету.</p>
             </div>
           </div>
         </section>
 
-        <section class="how-section" id="faq">
-          <h2 class="section-title">Частые вопросы</h2>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>Когда положены гостиница и трансфер?</summary>
-              <p>По правилам ФАП-82 п. 99 гостиница и трансфер предоставляются бесплатно при ожидании вылета от 8 часов в дневное время и от 6 часов в ночное (плановый вылет с 22:00 до 06:00).</p>
-            </details>
-            <details class="faq-item">
-              <summary>Когда можно бесплатно сдать багаж в камеру хранения?</summary>
-              <p>Хранение багажа в камере хранения терминала открывается автоматически при задержке рейса от 2 часов.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Как приходят уведомления об изменениях рейса?</summary>
-              <p>SMS-уведомления о задержке, переносе вылета и статусе оформленных услуг автоматически отправляются на номер телефона, указанный в посадочном талоне.</p>
-            </details>
+        <section class="landing-cta-band">
+          <div class="landing-cta-inner">
+            <div>
+              <h2>Готовы проверить свой рейс?</h2>
+              <p>Понадобятся только код брони (PNR) и фамилия пассажира из билета.</p>
+            </div>
+            <a href="${routeHref('/passenger')}" data-route="/passenger" class="btn btn-navy btn-pill btn-lg">Перейти к проверке</a>
           </div>
         </section>
 
         <footer class="landing-footer">
           <div class="landing-footer-inner">
-            <span>© SkyCare · Сервис поддержки пассажиров при задержке рейса</span>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
-              <a href="${routeHref('/passenger')}" data-route="/passenger" class="btn btn-soft btn-sm">Проверить права</a>
-              <a href="${routeHref(staffLink.href)}" data-route="${staffLink.href}" class="btn btn-soft btn-sm">${esc(staffLink.label)}</a>
-            </div>
+            <span>© SkyCare</span>
+            <a href="${routeHref(staffLink.href)}" data-route="${staffLink.href}" style="color:var(--muted)">${esc(staffLink.label)}</a>
           </div>
         </footer>
       </div>
@@ -2458,108 +2194,42 @@
   function renderPassengerEntryPage() {
     const savedCase = state.activeCaseId ? getCaseId(state.activeCaseId) : null;
     return renderPassengerShell(`
-      <div class="role-banner ice">
-        <div>
-          <h1>Личный кабинет пассажира</h1>
-          <p>Вход без пароля — по коду брони (PNR) и фамилии пассажира</p>
-        </div>
-        <span class="pill pill-sky">ФАП-82 п. 99</span>
-      </div>
-
-      ${savedCase ? `
-        <div class="decision-box info" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:14px 18px">
-          <div style="font-size:13.5px">
-            <strong>У вас открыто обращение ${esc(savedCase.id)}</strong>
-            <span class="muted"> · ${esc(savedCase.passenger.surname)} ${esc(savedCase.passenger.given_name)} · рейс ${esc(savedCase.flight_number)}</span>
+      <div class="passenger-entry-wrap">
+        ${savedCase ? `
+          <div class="decision-box info" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:12px 16px">
+            <div style="font-size:13px">
+              <strong>${esc(savedCase.passenger.surname)}</strong>
+              <span class="muted"> · рейс ${esc(savedCase.flight_number)}</span>
+            </div>
+            <a href="${routeHref('/passenger/case/' + encodeURIComponent(savedCase.id))}" data-route="/passenger/case/${encodeURIComponent(savedCase.id)}" class="btn btn-navy btn-sm">Открыть обращение →</a>
           </div>
-          <a href="${routeHref('/passenger/case/' + encodeURIComponent(savedCase.id))}" data-route="/passenger/case/${encodeURIComponent(savedCase.id)}" class="btn btn-navy btn-sm">Вернуться к обращению →</a>
-        </div>
-      ` : ''}
+        ` : ''}
 
-      <div class="grid-2">
-        <section class="card">
-          <div class="card-head">
-            <h2 class="card-title">${ICO.ticket}Проверка бронирования</h2>
-            <span class="pill pill-ice">Без пароля</span>
+        <section class="passenger-entry-card">
+          <div>
+            <h1>Проверка бронирования</h1>
+            <p class="muted" style="margin:6px 0 0; font-size:14px">Введите код брони и фамилию, как указано в билете.</p>
           </div>
-
-          <p class="muted" style="margin:0; font-size:13.5px">
-            Укажите код брони (PNR) и фамилию пассажира латиницей — мы сразу проверим задержку рейса и ваши права по ФАП-82.
-          </p>
 
           <form id="passenger-booking-form" class="stack" style="gap:15px" novalidate>
             <div class="field">
               <label for="p-pnr-input">Код брони (PNR)</label>
-              <input id="p-pnr-input" type="text" class="input mono input-upper" value="${esc(state.passengerPnrInput)}" placeholder="Например, C5LC6S" autocomplete="off" spellcheck="false" maxlength="10">
-              <span class="field-hint">6 символов из билета или посадочного талона</span>
+              <input id="p-pnr-input" type="text" class="input mono input-upper" value="${esc(state.passengerPnrInput)}" placeholder="C5LC6S" autocomplete="off" spellcheck="false" maxlength="10">
             </div>
             <div class="field">
-              <label for="p-lastname-input">Фамилия пассажира</label>
-              <input id="p-lastname-input" type="text" class="input input-upper" value="${esc(state.passengerLastNameInput)}" placeholder="Латиницей, как в билете, например IVANOV" autocomplete="family-name" spellcheck="false">
+              <label for="p-lastname-input">Фамилия</label>
+              <input id="p-lastname-input" type="text" class="input input-upper" value="${esc(state.passengerLastNameInput)}" placeholder="IVANOV (латиницей)" autocomplete="family-name" spellcheck="false">
             </div>
-            ${state.passengerError ? `<div class="decision-box deny" style="padding:13px 15px; font-size:13.5px">${esc(state.passengerError)}</div>` : ''}
-            <button type="submit" class="btn btn-orange btn-block" id="btn-p-check" ${state.passengerBusy ? 'disabled' : ''}>
-              ${state.passengerBusy ? 'Проверяем бронирование…' : 'Открыть личный кабинет'}
+            ${state.passengerError ? `<div class="decision-box deny" style="padding:12px 14px; font-size:13.5px">${esc(state.passengerError)}</div>` : ''}
+            <button type="submit" class="btn btn-orange btn-pill btn-lg btn-block" id="btn-p-check" ${state.passengerBusy ? 'disabled' : ''}>
+              ${state.passengerBusy ? 'Проверяем…' : 'Проверить рейс'}
             </button>
           </form>
         </section>
 
-        <section class="card soft">
-          <div class="card-head">
-            <h2 class="card-title">${ICO.shield}Как проверить права по бронированию</h2>
-            <span class="pill pill-ice">ФАП-82 п. 99</span>
-          </div>
-
-          <div class="guide-list">
-            <div class="guide-item">
-              <span class="guide-num">1</span>
-              <div>
-                <strong>Введите код брони и фамилию</strong>
-                <p>Укажите 6-значный код брони (PNR) и фамилию латиницей, как в маршрутной квитанции или посадочном талоне.</p>
-              </div>
-            </div>
-            <div class="guide-item">
-              <span class="guide-num">2</span>
-              <div>
-                <strong>Узнайте актуальный статус задержки</strong>
-                <p>Система сверит фактическое время вылета вашего рейса и автоматически рассчитает положенные услуги.</p>
-              </div>
-            </div>
-            <div class="guide-item">
-              <span class="guide-num">3</span>
-              <div>
-                <strong>Оформите услуги и предъявите посадочный</strong>
-                <p>Нажмите «Оформить все положенные услуги» — для заселения, трансфера и багажа достаточно предъявить ваш посадочный талон.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="fap-mini-grid">
-            <div class="fap-mini-box">
-              <span class="pill pill-sky mono" style="align-self:flex-start; font-size:11px">≥ 2 ч</span>
-              <strong>Багаж</strong>
-              <span>Камера хранения днём и ночью</span>
-            </div>
-            <div class="fap-mini-box">
-              <span class="pill pill-ice mono" style="align-self:flex-start; font-size:11px">≥ 6 ч</span>
-              <strong>Ночной рейс</strong>
-              <span>Отель и трансфер (22:00–06:00)</span>
-            </div>
-            <div class="fap-mini-box">
-              <span class="pill pill-warn mono" style="align-self:flex-start; font-size:11px">≥ 8 ч</span>
-              <strong>Дневной рейс</strong>
-              <span>Отель и трансфер (06:00–22:00)</span>
-            </div>
-          </div>
-
-          <div class="decision-box info" style="padding:13px 15px; flex-direction:row; align-items:flex-start; gap:11px">
-            <div style="color:var(--sky); flex:none; margin-top:2px">${ICO.phone}</div>
-            <div style="font-size:13px">
-              <strong>SMS-уведомления по вашему рейсу</strong>
-              <div class="muted" style="margin-top:2px">Сообщения об изменении времени вылета и статусе услуг автоматически поступают на номер телефона, указанный при регистрации на рейс.</div>
-            </div>
-          </div>
-        </section>
+        <div class="passenger-fap-note">
+          ФАП-82: багаж от 2 ч · отель и трансфер от 6 ч ночью (22:00–06:00) и от 8 ч днём
+        </div>
       </div>
     `);
   }
@@ -2682,7 +2352,7 @@
                   }
                 </div>
                 <div>
-                  <h3 style="margin:0; font-size:17px; font-weight:800">${esc(item.title)}</h3>
+                  <h3 style="margin:0; font-size:17px; font-weight:700">${esc(item.title)}</h3>
                   <p class="muted" style="margin:4px 0 0; font-size:13px">${esc(item.reason)}</p>
                 </div>
                 ${srv ? `
@@ -2704,18 +2374,6 @@
           `;
         }).join('')}
       </div>
-
-      ${hasIssued ? `
-        <div class="decision-box info" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap">
-          <div style="display:flex; align-items:center; gap:12px">
-            ${ICO.shield}
-            <div>
-              <strong>Как воспользоваться оформленными услугами?</strong>
-              <div class="muted" style="font-size:13px">Отдельный ваучер печатать не нужно — просто предъявите ваш посадочный талон. Система защищает от повторного списания.</div>
-            </div>
-          </div>
-        </div>
-      ` : ''}
     `);
   }
 
@@ -3108,14 +2766,6 @@
         </div>
       </div>
 
-      ${isAirline ? `
-        <div class="guide-strip">
-          <div class="guide-step"><span class="guide-num">1</span><div><strong>Выберите рейс на табло</strong><span>Нажмите на нужный рейс в 12-часовом табло слева</span></div></div>
-          <div class="guide-step"><span class="guide-num">2</span><div><strong>Укажите фактическое время</strong><span>Введите новое время вылета и проверьте расчёт прав пассажиров по ФАП-82</span></div></div>
-          <div class="guide-step"><span class="guide-num">3</span><div><strong>Примените изменения</strong><span>Права пассажиров пересчитаются автоматически, уведомления отправятся по SMS</span></div></div>
-        </div>
-      ` : ''}
-
       ${readOnlyNotice}
 
       <div class="grid-2">
@@ -3416,20 +3066,7 @@
     }
   }
 
-  function bindLanding(app) {
-    app.querySelector('#hero-pnr-input')?.addEventListener('input', e => { state.heroPnrInput = e.target.value; });
-    app.querySelector('#hero-lastname-input')?.addEventListener('input', e => { state.heroLastNameInput = e.target.value; });
-    app.querySelector('#hero-quick-form')?.addEventListener('submit', async e => {
-      e.preventDefault();
-      const pnr = (state.heroPnrInput || '').trim();
-      const lastName = (state.heroLastNameInput || '').trim();
-      if (!pnr && !lastName) {
-        navigate('/passenger');
-        return;
-      }
-      await scanPassengerByBooking(pnr, lastName);
-    });
-  }
+  function bindLanding() {}
 
   function bindPassengerEntry(app) {
     app.querySelector('#p-pnr-input')?.addEventListener('input', e => { state.passengerPnrInput = e.target.value; });
